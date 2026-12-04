@@ -1,0 +1,355 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thuê nhanh - Đăng tin cho thuê</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E40AF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFEFFF',
+        'on-primary-container': '#001453',
+        'accent': '#F97316',
+        'on-accent': '#0F172A',
+        'accent-container': '#FFEDE6',
+        'on-accent-container': '#341100',
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#003914',
+        'warning': '#D97706',
+        'on-warning': '#2F1500',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4D2600',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FFEDEA',
+        'on-danger-container': '#410002',
+        'surface': '#FFFFFF',
+        'surface-soft': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-2': '8px',
+        'space-3': '12px',
+        'space-4': '16px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-12': '48px',
+        'space-16': '64px',
+        'navbar-h': '72px',
+        'card-w': '282px',
+      },
+      fontFamily: {
+        'h1': ['"Inter"', 'sans-serif'],
+        'h2': ['"Inter"', 'sans-serif'],
+        'price': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'h1': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'h2': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'price-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'price': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'card-title': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-soft text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full max-w-[1440px] mx-auto bg-surface-soft flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Focused Header (72px) -->
+    <header class="sticky top-0 z-30 w-full h-navbar-h bg-surface border-b border-outline flex items-center">
+      <div class="max-w-[1040px] w-full mx-auto flex items-center justify-between gap-space-6">
+        <div class="flex items-center gap-space-6">
+          <a href="#home" class="inline-flex items-center gap-space-1.5 shrink-0">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary-container">
+              <span class="material-symbols-outlined text-[22px] text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+            </span>
+            <span data-design-text-token="h2" class="font-h2 text-h2 text-primary tracking-tight">Thuê nhanh</span>
+          </a>
+          <div class="h-6 w-px bg-outline"></div>
+          <a href="#back" class="inline-flex items-center gap-space-1.5 text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="body-medium" class="font-body text-body-medium">Quay lại trang chủ</span>
+          </a>
+        </div>
+
+        <button type="button" class="inline-flex items-center gap-space-2 pl-space-1 pr-space-3 h-10 rounded-full border border-outline bg-surface hover:bg-surface-soft transition-colors duration-state-change">
+          <div class="w-8 h-8 rounded-full overflow-hidden shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAuvb4lMC46KbiUwarX6o8unI3a090c-uC2j_z8g-o0ikLilrsrL39bTnnwGl-7v3nPFw-vqq2Nc7nLpj2Ln-THfFqGX6kR_sjnX_R_-5A2UJxhCjQxiiJye4HwHuPLb7ZVTZA0xttdcXtKbO_hjBRbO2QJ0AlGPRDnwrXTn-V7UNLpY5K-IOxzmEOQ0Yt-SPjJKw_lbFguLGISENSN9zt_fANBFaGy3NgY4RzbwxZ94ZdugqQQ" alt="Minh Khoa" class="w-full h-full object-cover">
+          </div>
+          <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Minh Khoa</span>
+          <span class="material-symbols-outlined text-[16px] text-success" style="font-variation-settings: &#39;FILL&#39; 1;" aria-label="Đã xác thực .edu.vn">verified</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main 1040px Centered Container -->
+    <main class="flex-1 py-space-8">
+      <div class="max-w-[1040px] w-full mx-auto flex flex-col gap-space-6">
+
+        <!-- Page Header -->
+        <div class="flex flex-col gap-space-1">
+          <h1 data-design-text-token="h1" class="font-h1 text-h1 text-on-surface">Đăng tin cho thuê thiết bị học tập</h1>
+          <p data-design-text-token="body" class="font-body text-body text-on-surface-variant">
+            Miễn phí đăng tin 100% • Chỉ thu phí hoa hồng 10%–15% khi có đơn thành công
+          </p>
+        </div>
+
+        <!-- 2-Column Form Layout (Left Input Form 640px + Right Live Preview & Net Earnings Calculator 368px) -->
+        <div class="grid grid-cols-[640px_368px] gap-space-8 items-start">
+
+          <!-- Left Input Form (640px) -->
+          <form class="w-full flex flex-col gap-space-6">
+
+            <!-- Photo Upload Zone -->
+            <section class="bg-surface border border-outline rounded-md p-space-6 flex flex-col gap-space-4">
+              <div class="flex items-center justify-between">
+                <h2 data-design-text-token="card-title" class="font-title text-card-title text-on-surface">1. Hình ảnh thực tế thiết bị</h2>
+                <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant">3 / 4 ảnh</span>
+              </div>
+
+              <div class="border-2 border-dashed border-outline-strong rounded-md bg-surface-soft p-space-4 flex flex-col items-center justify-center gap-space-2 text-center">
+                <span class="material-symbols-outlined text-[28px] text-primary" aria-hidden="true">cloud_upload</span>
+                <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Kéo thả hoặc tải lên 2–4 ảnh thực tế thiết bị</span>
+                <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant">Hỗ trợ JPG, PNG tối đa 5MB/ảnh</span>
+              </div>
+
+              <!-- 3 Uploaded Photo Thumbnails + Add Slot -->
+              <div class="grid grid-cols-4 gap-space-3">
+                <div class="relative aspect-[4/3] rounded overflow-hidden border-2 border-primary">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCsjbw1HU7uAsjR6j4L0vmp449Mm1_QvmBC0JI2TFKINuTsSrgy6UkOiozDi8jqXCXdtOgSZ_0HJKRo82v6eJDOgkpPQWbvVv4vhnkVg50U3rOtTOa0lSvnZjp2OUOpdR0EMVpA-Z6QjOkok5VSQHkBhvsbihh8niLkMIOBJIpjyeXlzju0ym3gaa-rl0xOus9BKYchwcXwYh4-oX35lblTmwSNNGPmTLpS_48fmOFwNFwv" alt="Ảnh 1: Bộ Kit Arduino Uno R3" class="w-full h-full object-cover">
+                  <span data-design-text-token="caption" class="font-caption text-caption absolute bottom-1 left-1 px-space-1.5 py-0.5 rounded bg-primary text-on-primary">Ảnh bìa</span>
+                </div>
+                <div class="relative aspect-[4/3] rounded overflow-hidden border border-outline">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBI5awcu7nz1gh9YYWSrpBCKz5ys3B20F4luRBKE8x2K1gpJnC-BXtyYOK_oPUStaVPVy840JVNGIMYXXunJ9i53U75vts3-0Sohi8onE-DnnQiIAyYYiAkEISbPmB_ffK1ZQvMQ2lcidewYRcDepahfw3r910iwZffKk5Ue29mGPzCaXOL-tUZyNurBoiwJIi5cQfLPx89T19LPEW3QdPO8GsqO19HUA-gK0LfZtHpkKLeRKOAmw1pvcNd" alt="Ảnh 2: Cáp USB và Breadboard" class="w-full h-full object-cover">
+                </div>
+                <div class="relative aspect-[4/3] rounded overflow-hidden border border-outline">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAAG0vT1MnZtsgPar-fDLaWPJ3fcJoqopPqnNAYDffCAm66ju9Ha6yMZ-pXinIdPFSgzHmO4GaNJdl7uot3TpWqjhQ7zb9iiY20Wnw7Rm6PZY6pErELAArvU-knQLwnDvAxOHMZQSDu4r8zOOM5XEzLDFvw2yR398fCc7HUPazYmy-EqmjvZCEwMpsJZN9GxrLL5ZzeYTeAJM_dmJ-2mWR3OgW4N06UzK0dSFHUSjPx1jxPa6Cocho-Wy3J1k0" alt="Ảnh 3: Dây cắm và cảm biến" class="w-full h-full object-cover">
+                </div>
+                <button type="button" class="aspect-[4/3] rounded border border-dashed border-outline-strong bg-surface-soft flex flex-col items-center justify-center gap-space-1 text-on-surface-variant hover:border-primary hover:text-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_photo_alternate</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption">Thêm ảnh</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- Structured Inputs -->
+            <section class="bg-surface border border-outline rounded-md p-space-6 flex flex-col gap-space-4">
+              <h2 data-design-text-token="card-title" class="font-title text-card-title text-on-surface">2. Thông tin thiết bị &amp; Môn học</h2>
+
+              <div class="flex flex-col gap-space-1.5">
+                <label for="equipment-name" data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Tên thiết bị</label>
+                <input id="equipment-name" type="text" value="Bộ Kit Arduino Uno R3 &amp; Cảm biến" class="h-10 px-space-3 rounded border border-outline bg-surface text-body font-body text-on-surface focus:border-primary focus:ring-primary">
+              </div>
+
+              <div class="grid grid-cols-2 gap-space-4">
+                <div class="flex flex-col gap-space-1.5">
+                  <label for="category" data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Danh mục</label>
+                  <select id="category" class="h-10 px-space-3 rounded border border-outline bg-surface text-body font-body text-on-surface focus:border-primary focus:ring-primary">
+                    <option selected>Mạch điện</option>
+                    <option>Áo blouse</option>
+                    <option>Giáo trình</option>
+                    <option>Dụng cụ học tập</option>
+                  </select>
+                </div>
+
+                <div class="flex flex-col gap-space-1.5">
+                  <label for="course-code" data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Mã môn học liên quan</label>
+                  <input id="course-code" type="text" value="EE2013" class="h-10 px-space-3 rounded border border-outline bg-surface text-body font-body text-on-surface focus:border-primary focus:ring-primary">
+                </div>
+              </div>
+
+              <!-- Condition Slider -->
+              <div class="flex flex-col gap-space-2 pt-space-1">
+                <div class="flex items-center justify-between">
+                  <label for="condition-slider" data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Tình trạng thiết bị</label>
+                  <span data-design-text-token="caption" class="font-caption text-caption px-space-2 py-space-1 rounded-full bg-success-container text-on-success-container">95% – Như mới</span>
+                </div>
+                <input id="condition-slider" type="range" min="60" max="100" step="5" value="95" class="w-full accent-primary cursor-pointer">
+              </div>
+
+              <!-- Pickup Location Quick-Select Chips -->
+              <div class="flex flex-col gap-space-2 pt-space-1">
+                <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Điểm giao nhận tại ĐHQG-HCM</span>
+                <div class="flex flex-wrap gap-space-2">
+                  <button type="button" class="inline-flex items-center gap-space-1 px-space-3 py-space-2 rounded-full bg-surface border border-outline text-on-surface-variant hover:border-primary">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">location_on</span>
+                    <span data-design-text-token="caption" class="font-caption text-caption">Sảnh KTX Khu A</span>
+                  </button>
+                  <button type="button" class="inline-flex items-center gap-space-1 px-space-3 py-space-2 rounded-full bg-primary-container border border-primary text-primary">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">location_on</span>
+                    <span data-design-text-token="caption" class="font-caption text-caption">Sảnh KTX Khu B</span>
+                  </button>
+                  <button type="button" class="inline-flex items-center gap-space-1 px-space-3 py-space-2 rounded-full bg-surface border border-outline text-on-surface-variant hover:border-primary">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">location_on</span>
+                    <span data-design-text-token="caption" class="font-caption text-caption">Thư viện Trung tâm</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Pricing & Smart Market Suggestion + Protection Setting -->
+            <section class="bg-surface border border-outline rounded-md p-space-6 flex flex-col gap-space-4">
+              <h2 data-design-text-token="card-title" class="font-title text-card-title text-on-surface">3. Giá thuê &amp; Bảo vệ thiết bị</h2>
+
+              <!-- Smart Market Price Suggestion Banner (v2.0) -->
+              <div class="rounded-md bg-primary-container border border-primary/20 p-space-4 flex items-center justify-between gap-space-4">
+                <div class="flex items-start gap-space-2.5">
+                  <span class="material-symbols-outlined text-[20px] text-primary shrink-0 mt-0.5" aria-hidden="true">auto_awesome</span>
+                  <div class="flex flex-col gap-space-1">
+                    <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-primary-container">Khung giá thuê gợi ý tại ĐHQG-HCM: 20.000đ – 30.000đ/tuần</span>
+                    <span data-design-text-token="caption" class="font-caption text-caption text-primary">Dựa trên 24 tin đăng tương tự của môn EE2013</span>
+                  </div>
+                </div>
+                <button type="button" class="px-space-3 py-space-2 rounded bg-primary text-on-primary shrink-0 hover:opacity-95 transition-colors duration-state-change">
+                  <span data-design-text-token="caption" class="font-caption text-caption">Áp dụng mức 25.000đ</span>
+                </button>
+              </div>
+
+              <div class="grid grid-cols-2 gap-space-4">
+                <div class="flex flex-col gap-space-1.5">
+                  <label for="rental-price" data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Giá cho thuê / tuần</label>
+                  <input id="rental-price" type="text" value="25.000đ" class="h-10 px-space-3 rounded border border-outline bg-surface text-body-medium font-body text-on-surface tabular-nums focus:border-primary focus:ring-primary">
+                </div>
+                <div class="flex flex-col gap-space-1.5">
+                  <label for="custom-deposit" data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Tiền cọc tùy chọn (nếu không chọn BH)</label>
+                  <input id="custom-deposit" type="text" value="250.000đ" class="h-10 px-space-3 rounded border border-outline bg-surface text-body font-body text-on-surface tabular-nums focus:border-primary focus:ring-primary">
+                </div>
+              </div>
+
+              <!-- Protection Setting Toggle -->
+              <div class="flex items-center justify-between gap-space-4 p-space-3 rounded bg-surface-soft border border-outline">
+                <label for="allow-insurance" class="flex items-center gap-space-2.5 cursor-pointer">
+                  <span class="material-symbols-outlined text-[20px] text-warning" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shield</span>
+                  <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Cho phép người thuê chọn Gói bảo hiểm 5.000đ (thay thế tiền cọc)</span>
+                </label>
+                <button id="allow-insurance" type="button" role="switch" aria-checked="true" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full bg-primary p-0.5 transition-colors duration-state-change">
+                  <span class="inline-block h-5 w-5 translate-x-5 rounded-full bg-surface transition-transform duration-state-change"></span>
+                </button>
+              </div>
+            </section>
+
+          </form>
+
+          <!-- Right Sticky Sidebar (368px): Live Preview & Net Earnings Calculator -->
+          <aside class="sticky top-24 w-full flex flex-col gap-space-6">
+
+            <!-- Live Product Card Preview -->
+            <div class="bg-surface border border-outline rounded-md p-space-4 flex flex-col gap-space-3">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Xem trước thẻ tin đăng</span>
+                <span data-design-text-token="caption" class="font-caption text-caption text-primary">Trực tiếp</span>
+              </div>
+
+              <div class="flex justify-center bg-surface-soft rounded p-space-3 border border-outline">
+                <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-card-w bg-surface border border-outline rounded-md overflow-hidden flex flex-col">
+                  <div class="relative aspect-[4/3] w-full bg-surface-container overflow-hidden">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCsjbw1HU7uAsjR6j4L0vmp449Mm1_QvmBC0JI2TFKINuTsSrgy6UkOiozDi8jqXCXdtOgSZ_0HJKRo82v6eJDOgkpPQWbvVv4vhnkVg50U3rOtTOa0lSvnZjp2OUOpdR0EMVpA-Z6QjOkok5VSQHkBhvsbihh8niLkMIOBJIpjyeXlzju0ym3gaa-rl0xOus9BKYchwcXwYh4-oX35lblTmwSNNGPmTLpS_48fmOFwNFwv" alt="Bộ Kit Arduino Uno R3 &amp; Cảm biến" class="w-full h-full object-cover">
+                  </div>
+                  <div class="p-space-3 flex flex-col gap-space-2">
+                    <h3 data-design-text-token="card-title" class="font-title text-card-title text-on-surface line-clamp-2">
+                      Bộ Kit Arduino Uno R3 &amp; Cảm biến • EE2013
+                    </h3>
+                    <div class="flex items-baseline gap-space-1">
+                      <span data-design-text-token="price" class="font-price text-price text-primary tabular-nums">25.000đ</span>
+                      <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant">/tuần</span>
+                    </div>
+                    <div class="inline-flex items-center gap-space-1 text-on-surface-variant">
+                      <span class="material-symbols-outlined text-[15px] text-primary" aria-hidden="true">location_on</span>
+                      <span data-design-text-token="caption" class="font-caption text-caption truncate">Sảnh KTX Khu B • ĐH Bách Khoa</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-space-1.5 pt-space-2 border-t border-outline">
+                      <span class="inline-flex items-center gap-space-1 px-space-2 py-space-1 rounded-full bg-success-container text-on-success-container">
+                        <span class="material-symbols-outlined text-[13px] text-success" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                        <span data-design-text-token="caption" class="font-caption text-caption">SV ĐHQG</span>
+                      </span>
+                      <span class="inline-flex items-center gap-space-1 px-space-2 py-space-1 rounded-full bg-warning-container text-on-warning-container">
+                        <span class="material-symbols-outlined text-[13px] text-warning" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shield</span>
+                        <span data-design-text-token="caption" class="font-caption text-caption">Bảo hiểm 5k</span>
+                      </span>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- Transparent Net Earnings Card -->
+            <div class="bg-surface border border-outline rounded-md p-space-4 flex flex-col gap-space-4">
+              <h2 data-design-text-token="card-title" class="font-title text-card-title text-on-surface border-b border-outline pb-space-3">Ước tính thu nhập thực nhận</h2>
+
+              <div class="flex flex-col gap-space-2.5">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body" class="font-body text-body text-on-surface-variant">Giá cho thuê / tuần</span>
+                  <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface tabular-nums">25.000đ/tuần</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body" class="font-body text-body text-on-surface-variant">Phí nền tảng (12%)</span>
+                  <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface tabular-nums">-3.000đ</span>
+                </div>
+              </div>
+
+              <div class="border-t border-outline pt-space-3 flex items-center justify-between">
+                <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Thực nhận về ví</span>
+                <span data-design-text-token="price" class="font-price text-price px-space-3 py-space-1 rounded-full bg-success-container text-on-success-container tabular-nums">22.000đ/tuần</span>
+              </div>
+
+              <!-- Primary Cobalt Blue CTA Button -->
+              <!-- COMPONENT: button-cobalt -->
+              <button data-component-id="button-cobalt" data-component-type="button" data-component-variant="primary" type="button" class="w-full h-12 rounded bg-primary text-on-primary flex items-center justify-center hover:opacity-95 transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="card-title" class="font-title text-card-title">Xuất bản tin cho thuê</span>
+              </button>
+            </div>
+
+          </aside>
+
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+
+</body></html>

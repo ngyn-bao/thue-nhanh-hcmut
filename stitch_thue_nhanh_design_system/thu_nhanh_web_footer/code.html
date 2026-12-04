@@ -1,0 +1,136 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thuê nhanh - Web Footer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E40AF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFEFFF',
+        'on-primary-container': '#001453',
+        'accent': '#F97316',
+        'on-accent': '#0F172A',
+        'accent-container': '#FFEDE6',
+        'on-accent-container': '#341100',
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#003914',
+        'warning': '#D97706',
+        'on-warning': '#2F1500',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4D2600',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FFEDEA',
+        'on-danger-container': '#410002',
+        'surface': '#FFFFFF',
+        'surface-soft': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-2': '8px',
+        'space-3': '12px',
+        'space-4': '16px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-12': '48px',
+        'space-16': '64px',
+        'navbar-h': '72px',
+        'card-w': '282px',
+      },
+      fontFamily: {
+        'h1': ['"Inter"', 'sans-serif'],
+        'h2': ['"Inter"', 'sans-serif'],
+        'price': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'h1': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'h2': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'price-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'price': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'card-title': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-soft text-on-surface font-body antialiased m-0 p-0">
+  <footer class="w-full max-w-[1440px] mx-auto bg-surface-soft border-t border-outline">
+    <div class="max-w-[1200px] mx-auto py-space-8 flex items-center justify-between gap-space-6">
+      <!-- Left: Brand + Platform Links -->
+      <div class="flex flex-col gap-space-3">
+        <div class="flex items-center gap-space-6">
+          <div class="inline-flex items-center gap-space-1.5 shrink-0">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded bg-primary-container">
+              <span class="material-symbols-outlined text-[18px] text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+            </span>
+            <span data-design-text-token="card-title" class="font-title text-card-title text-primary">Thuê nhanh</span>
+          </div>
+
+          <nav aria-label="Liên kết nền tảng" class="flex items-center gap-space-6 text-on-surface-variant">
+            <a href="#about" data-design-text-token="body-medium" class="font-body text-body-medium hover:text-primary transition-colors duration-state-change">Giới thiệu</a>
+            <a href="#insurance-policy" data-design-text-token="body-medium" class="font-body text-body-medium hover:text-primary transition-colors duration-state-change">Chính sách bảo hiểm &amp; cọc</a>
+            <a href="#dispute-support" data-design-text-token="body-medium" class="font-body text-body-medium hover:text-primary transition-colors duration-state-change">Hỗ trợ tranh chấp</a>
+          </nav>
+        </div>
+
+        <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant">
+          © 2026 Thuê nhanh — Nền tảng cho thuê thiết bị học tập C2C dành cho sinh viên ĐHQG-HCM
+        </span>
+      </div>
+
+      <!-- Right: Official Red Registration Badge -->
+      <div class="inline-flex items-center gap-space-2.5 px-space-4 py-space-2.5 rounded bg-danger text-on-danger border border-danger shrink-0">
+        <span class="material-symbols-outlined text-[26px] text-on-danger shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+        <div class="flex flex-col leading-tight">
+          <span data-design-text-token="caption" class="font-caption text-caption uppercase tracking-wide">ĐÃ ĐĂNG KÝ</span>
+          <span data-design-text-token="body-medium" class="font-body text-body-medium uppercase tracking-tight">BỘ CÔNG THƯƠNG</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+</body></html>

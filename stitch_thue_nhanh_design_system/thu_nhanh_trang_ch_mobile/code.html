@@ -1,0 +1,338 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thuê nhanh - Trang chủ (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E40AF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFEFFF',
+        'on-primary-container': '#001453',
+        'accent': '#F97316',
+        'on-accent': '#0F172A',
+        'accent-container': '#FFEDE6',
+        'on-accent-container': '#341100',
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#003914',
+        'warning': '#D97706',
+        'on-warning': '#2F1500',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4D2600',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FFEDEA',
+        'on-danger-container': '#410002',
+        'surface': '#FFFFFF',
+        'surface-soft': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-2': '8px',
+        'space-3': '12px',
+        'space-4': '16px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-12': '48px',
+        'space-16': '64px',
+        'navbar-h': '72px',
+        'card-w': '282px',
+      },
+      fontFamily: {
+        'h1': ['"Inter"', 'sans-serif'],
+        'h2': ['"Inter"', 'sans-serif'],
+        'price': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'h1': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'h2': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'price-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'price': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'card-title': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-surface-soft text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-surface-soft flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Sticky Top Header & Search -->
+    <header class="sticky top-0 z-30 w-full bg-surface border-b border-outline px-space-4 pt-space-3 pb-space-3 flex flex-col gap-space-3">
+      <div class="flex items-center justify-between gap-space-2">
+        <!-- Brand Logo -->
+        <a href="#top" class="inline-flex items-center gap-space-1 shrink-0">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded bg-primary-container">
+            <span class="material-symbols-outlined text-[18px] text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+          </span>
+          <span data-design-text-token="card-title" class="font-title text-card-title text-primary tracking-tight">Thuê nhanh</span>
+        </a>
+
+        <div class="flex items-center gap-space-2">
+          <!-- Location Selector Pill -->
+          <button type="button" class="inline-flex items-center gap-space-1 px-space-2.5 py-space-1.5 rounded-full bg-primary-container text-primary">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">location_on</span>
+            <span data-design-text-token="caption" class="font-caption text-caption">KTX Khu B • ĐHQG-HCM</span>
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">expand_more</span>
+          </button>
+
+          <!-- Notification Bell -->
+          <button type="button" aria-label="Thông báo (3 chưa đọc)" class="relative inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline bg-surface text-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span aria-hidden="true" class="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-4 h-4 px-space-1 rounded-full bg-danger text-on-danger">
+              <span data-design-text-token="caption" class="font-caption text-caption">3</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <form role="search" class="flex items-center w-full h-10 bg-surface-soft border border-outline rounded focus-within:border-primary focus-within:ring-1 focus-within:ring-primary overflow-hidden">
+        <span class="pl-space-3 text-on-surface-variant inline-flex items-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+        </span>
+        <input type="search" aria-label="Tìm mạch Arduino, áo blouse, giáo trình theo tên hoặc mã môn" placeholder="Tìm mạch Arduino, áo blouse, giáo trình theo tên hoặc mã môn..." class="flex-1 h-full px-space-2 bg-transparent border-0 text-body text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+      </form>
+    </header>
+
+    <!-- Main Mobile Content -->
+    <main class="flex-1 flex flex-col gap-space-3 py-space-3">
+
+      <!-- Horizontal Quick-Filter Chips -->
+      <div class="px-space-4 flex items-center gap-space-2 overflow-x-auto no-scrollbar">
+        <button type="button" class="px-space-3 py-space-1.5 rounded-full bg-primary text-on-primary shrink-0">
+          <span data-design-text-token="caption" class="font-caption text-caption">Tất cả</span>
+        </button>
+        <button type="button" class="px-space-3 py-space-1.5 rounded-full bg-surface border border-outline text-on-surface-variant shrink-0">
+          <span data-design-text-token="caption" class="font-caption text-caption">ĐH Bách Khoa</span>
+        </button>
+        <button type="button" class="px-space-3 py-space-1.5 rounded-full bg-surface border border-outline text-on-surface-variant shrink-0">
+          <span data-design-text-token="caption" class="font-caption text-caption">ĐH KHTN</span>
+        </button>
+        <button type="button" class="px-space-3 py-space-1.5 rounded-full bg-surface border border-outline text-on-surface-variant shrink-0">
+          <span data-design-text-token="caption" class="font-caption text-caption">KTX Khu A</span>
+        </button>
+        <button type="button" class="px-space-3 py-space-1.5 rounded-full bg-surface border border-outline text-on-surface-variant shrink-0">
+          <span data-design-text-token="caption" class="font-caption text-caption">KTX Khu B</span>
+        </button>
+        <button type="button" class="px-space-3 py-space-1.5 rounded-full bg-warning-container text-on-warning-container shrink-0">
+          <span data-design-text-token="caption" class="font-caption text-caption">Bảo hiểm 5k</span>
+        </button>
+      </div>
+
+      <!-- Category Strip -->
+      <section class="px-space-4">
+        <div class="grid grid-cols-4 gap-space-2">
+          <button type="button" class="bg-surface border border-outline rounded-md p-space-2 flex flex-col items-center gap-space-1.5 text-center">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary-container text-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">memory</span>
+            </span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-on-surface">Mạch điện</span>
+          </button>
+          <button type="button" class="bg-surface border border-outline rounded-md p-space-2 flex flex-col items-center gap-space-1.5 text-center">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary-container text-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">checkroom</span>
+            </span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-on-surface">Áo blouse</span>
+          </button>
+          <button type="button" class="bg-surface border border-outline rounded-md p-space-2 flex flex-col items-center gap-space-1.5 text-center">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary-container text-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+            </span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-on-surface">Giáo trình</span>
+          </button>
+          <button type="button" class="bg-surface border border-outline rounded-md p-space-2 flex flex-col items-center gap-space-1.5 text-center">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary-container text-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">architecture</span>
+            </span>
+            <span data-design-text-token="caption" class="font-caption text-caption text-on-surface">Dụng cụ học tập</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2-Column Product Card Grid -->
+      <section class="px-space-4 flex flex-col gap-space-3">
+        <div class="flex items-center justify-between">
+          <h1 data-design-text-token="card-title" class="font-title text-card-title text-on-surface">Đề xuất gần KTX Khu B</h1>
+          <span data-design-text-token="caption" class="font-caption text-caption text-primary">Xem tất cả</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-space-3 items-stretch">
+
+          <!-- Card 1 -->
+          <a href="../thue-nhanh-product-detail-mobile/ThueNhanhProductDetailMobile.html" class="block h-full no-underline active:scale-[0.98] transition-transform duration-300">
+            <article class="w-full h-full bg-surface border border-outline rounded-md overflow-hidden flex flex-col">
+              <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCsjbw1HU7uAsjR6j4L0vmp449Mm1_QvmBC0JI2TFKINuTsSrgy6UkOiozDi8jqXCXdtOgSZ_0HJKRo82v6eJDOgkpPQWbvVv4vhnkVg50U3rOtTOa0lSvnZjp2OUOpdR0EMVpA-Z6QjOkok5VSQHkBhvsbihh8niLkMIOBJIpjyeXlzju0ym3gaa-rl0xOus9BKYchwcXwYh4-oX35lblTmwSNNGPmTLpS_48fmOFwNFwv" alt="Kit thực hành Arduino Uno R3" class="w-full h-full object-cover">
+              </div>
+              <div class="p-space-2.5 flex flex-col gap-space-1.5 flex-1">
+                <h2 data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface line-clamp-2">
+                  Kit thực hành Arduino Uno R3
+                </h2>
+                <span data-design-text-token="price" class="font-price text-price text-primary tabular-nums">47.000đ / 4 tuần</span>
+                <div class="inline-flex items-center gap-space-1 text-on-surface-variant">
+                  <span class="material-symbols-outlined text-[13px] text-primary shrink-0" aria-hidden="true">location_on</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption truncate">Sảnh BA4 KTX Khu B</span>
+                </div>
+                <div class="flex flex-col gap-space-1 pt-space-1.5 mt-auto border-t border-outline">
+                  <span class="inline-flex items-center gap-space-1 px-space-1.5 py-space-1 rounded-full bg-success-container text-on-success-container self-start">
+                    <span class="material-symbols-outlined text-[12px] text-success" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                    <span data-design-text-token="caption" class="font-caption text-caption">Đã xác thực SV</span>
+                  </span>
+                  <span class="inline-flex items-center gap-space-1 px-space-1.5 py-space-1 rounded-full bg-warning-container text-on-warning-container self-start">
+                    <span class="material-symbols-outlined text-[12px] text-warning" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shield</span>
+                    <span data-design-text-token="caption" class="font-caption text-caption">Bảo hiểm 5k</span>
+                  </span>
+                </div>
+              </div>
+            </article>
+          </a>
+
+          <!-- Card 2 -->
+          <article class="w-full h-full bg-surface border border-outline rounded-md overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCDnqf1L6B-R6qQhBsqj9Xn_0IybpsIRkyAZDkG_LYmyBzWA-TYBuloDgxVWJSk_dHRoq-FN6HTg6B-UVUDCAsk1aBMlvM8LBpV1QVp1Nz6dfWMnxnehxBvzKDS9JszTwb8_1dLIivH9UWKJvUKFqZW6pOHJoEvI5SNDrwJg7gc8ozsFS9id5iZbBmKVlwWHNnxdynhEGV5hNZCip6fJ6Xfv4F2BDxXFjembEHXQKWGHg" alt="Áo blouse thí nghiệm" class="w-full h-full object-cover">
+            </div>
+            <div class="p-space-2.5 flex flex-col gap-space-1.5 flex-1">
+              <h2 data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface line-clamp-2">
+                Áo blouse thí nghiệm
+              </h2>
+              <span data-design-text-token="price" class="font-price text-price text-primary tabular-nums">32.000đ / 4 tuần</span>
+              <div class="inline-flex items-center gap-space-1 text-on-surface-variant">
+                <span class="material-symbols-outlined text-[13px] text-primary shrink-0" aria-hidden="true">location_on</span>
+                <span data-design-text-token="caption" class="font-caption text-caption truncate">Cổng ĐH Bách Khoa</span>
+              </div>
+              <div class="flex flex-col gap-space-1 pt-space-1.5 mt-auto border-t border-outline">
+                <span class="inline-flex items-center gap-space-1 px-space-1.5 py-space-1 rounded-full bg-success-container text-on-success-container self-start">
+                  <span class="material-symbols-outlined text-[12px] text-success" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption">Đã xác thực SV</span>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="w-full h-full bg-surface border border-outline rounded-md overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC0YXjQGTsZlbmzEDmgesKpGLvZiH96MWlP9yT1b53S0gGDGCuTOEeZTm2zyLlfaA3wjnwKoCZ6YxXF2i0nm0pIyzrqsi7d04jpCgtFtTENlupERI_tw86yoX_CYp5hVhl2j5cNnZxIYfnucJNb-yDS6GsgFGvTB66L4fCEtk6Dsz8UorDV6AJgsuYP27qH5p-E4k-n-bLkcU_dXB89Ivck0GbVl3mmn4JXSyiKrhBUnOlXWl3g-rewUOU" alt="Giáo trình Giải tích 1" class="w-full h-full object-cover">
+            </div>
+            <div class="p-space-2.5 flex flex-col gap-space-1.5 flex-1">
+              <h2 data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface line-clamp-2">
+                Giáo trình Giải tích 1 • MT1003
+              </h2>
+              <span data-design-text-token="price" class="font-price text-price text-primary tabular-nums">20.000đ / 4 tuần</span>
+              <div class="inline-flex items-center gap-space-1 text-on-surface-variant">
+                <span class="material-symbols-outlined text-[13px] text-primary shrink-0" aria-hidden="true">location_on</span>
+                <span data-design-text-token="caption" class="font-caption text-caption truncate">KTX Khu A • ĐH KHTN</span>
+              </div>
+              <div class="flex flex-col gap-space-1 pt-space-1.5 mt-auto border-t border-outline">
+                <span class="inline-flex items-center gap-space-1 px-space-1.5 py-space-1 rounded-full bg-success-container text-on-success-container self-start">
+                  <span class="material-symbols-outlined text-[12px] text-success" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption">Đã xác thực SV</span>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="w-full h-full bg-surface border border-outline rounded-md overflow-hidden flex flex-col">
+            <div class="aspect-[4/3] w-full bg-surface-container overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBy4XOYN5gQq3yZlaJcNIQQAP5_ICjhmwtuecdyE2TBF22fR35_7w1akgGvr4QRj4qdwAoFamAf6fpzVtesxtNvPjIFtCcbDAwS9BSg-VLBMhJ0vprPkt5n1wMaNywptpSpZj6_oXK3GCKoCrYJI2vyluywNLymGcbHqCNR5AmMxXQlyCG0tHYiAJlD9fp8IjMaVwhXfDHR-QGtDGNs-_0FN6loaGJueRMv1bDEz_IgBV5_jeBtNw" alt="Đồng hồ vạn năng số" class="w-full h-full object-cover">
+            </div>
+            <div class="p-space-2.5 flex flex-col gap-space-1.5 flex-1">
+              <h2 data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface line-clamp-2">
+                Đồng hồ vạn năng số • EE1005
+              </h2>
+              <span data-design-text-token="price" class="font-price text-price text-primary tabular-nums">30.000đ / 4 tuần</span>
+              <div class="inline-flex items-center gap-space-1 text-on-surface-variant">
+                <span class="material-symbols-outlined text-[13px] text-primary shrink-0" aria-hidden="true">location_on</span>
+                <span data-design-text-token="caption" class="font-caption text-caption truncate">Tòa H1 • ĐH Bách Khoa</span>
+              </div>
+              <div class="flex flex-col gap-space-1 pt-space-1.5 mt-auto border-t border-outline">
+                <span class="inline-flex items-center gap-space-1 px-space-1.5 py-space-1 rounded-full bg-success-container text-on-success-container self-start">
+                  <span class="material-symbols-outlined text-[12px] text-success" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption">Đã xác thực SV</span>
+                </span>
+                <span class="inline-flex items-center gap-space-1 px-space-1.5 py-space-1 rounded-full bg-warning-container text-on-warning-container self-start">
+                  <span class="material-symbols-outlined text-[12px] text-warning" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shield</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption">Bảo hiểm 5k</span>
+                </span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Navigation Bar (4 items) -->
+    <nav aria-label="Điều hướng chính" class="sticky bottom-0 z-30 w-full bg-surface border-t border-outline grid grid-cols-4 py-space-2">
+      <a href="#explore" class="flex flex-col items-center justify-center gap-space-1 text-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">explore</span>
+        <span data-design-text-token="caption" class="font-caption text-caption">Khám phá</span>
+      </a>
+      <a href="../thue-nhanh-create-listing-mobile/ThueNhanhCreateListingMobile.html" class="flex flex-col items-center justify-center gap-space-1 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_circle</span>
+        <span data-design-text-token="caption" class="font-caption text-caption">Đăng tin</span>
+      </a>
+      <a href="../thue-nhanh-dashboard-mobile/ThueNhanhDashboardMobile.html" class="flex flex-col items-center justify-center gap-space-1 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">receipt_long</span>
+        <span data-design-text-token="caption" class="font-caption text-caption">Đơn thuê</span>
+      </a>
+      <a href="../thue-nhanh-ekyc/ThueNhanhEkyc.html" class="flex flex-col items-center justify-center gap-space-1 text-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+        <span data-design-text-token="caption" class="font-caption text-caption">Tài khoản</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>

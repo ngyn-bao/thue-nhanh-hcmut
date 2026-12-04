@@ -1,0 +1,303 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thuê nhanh - Thanh toán</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E40AF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFEFFF',
+        'on-primary-container': '#001453',
+        'accent': '#F97316',
+        'on-accent': '#0F172A',
+        'accent-container': '#FFEDE6',
+        'on-accent-container': '#341100',
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#003914',
+        'warning': '#D97706',
+        'on-warning': '#2F1500',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4D2600',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FFEDEA',
+        'on-danger-container': '#410002',
+        'surface': '#FFFFFF',
+        'surface-soft': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-2': '8px',
+        'space-3': '12px',
+        'space-4': '16px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-12': '48px',
+        'space-16': '64px',
+        'navbar-h': '72px',
+        'card-w': '282px',
+      },
+      fontFamily: {
+        'h1': ['"Inter"', 'sans-serif'],
+        'h2': ['"Inter"', 'sans-serif'],
+        'price': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'h1': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'h2': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'price-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'price': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'card-title': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-soft text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full max-w-[1440px] mx-auto bg-surface-soft flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Focused Checkout Header (72px) -->
+    <header class="sticky top-0 z-30 w-full h-navbar-h bg-surface border-b border-outline flex items-center">
+      <div class="max-w-[1200px] w-full mx-auto flex items-center justify-between gap-space-6">
+        <div class="flex items-center gap-space-6">
+          <a href="#home" class="inline-flex items-center gap-space-1.5 shrink-0">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary-container">
+              <span class="material-symbols-outlined text-[22px] text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+            </span>
+            <span data-design-text-token="h2" class="font-h2 text-h2 text-primary tracking-tight">Thuê nhanh</span>
+          </a>
+          <div class="h-6 w-px bg-outline"></div>
+          <a href="../thue-nhanh-product-detail/ThueNhanhProductDetail.html" class="inline-flex items-center gap-space-1.5 text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="body-medium" class="font-body text-body-medium">Quay lại sản phẩm</span>
+          </a>
+        </div>
+
+        <div class="flex items-center gap-space-2 text-on-surface-variant">
+          <span class="material-symbols-outlined text-[18px] text-success" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">lock</span>
+          <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Thanh toán đảm bảo ĐHQG-HCM</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 2-Column Checkout Layout (Left Form 720px + Right Order Summary 448px) -->
+    <main class="flex-1 py-space-8">
+      <div class="max-w-[1200px] w-full mx-auto flex flex-col gap-space-6">
+        <h1 data-design-text-token="h1" class="font-h1 text-h1 text-on-surface">Xác nhận đơn thuê &amp; Thanh toán</h1>
+
+        <div class="grid grid-cols-[720px_448px] gap-space-8 items-start">
+
+          <!-- Left Column (720px) -->
+          <div class="w-full flex flex-col gap-space-6">
+
+            <!-- Section 1: Xác nhận thông tin giao nhận -->
+            <section class="bg-surface border border-outline rounded-md p-space-6 flex flex-col gap-space-4">
+              <div class="flex items-center justify-between border-b border-outline pb-space-3">
+                <h2 data-design-text-token="h2" class="font-h2 text-h2 text-on-surface">1. Xác nhận thông tin giao nhận</h2>
+                <span class="inline-flex items-center gap-space-1 px-space-2 py-space-1 rounded-full bg-success-container text-on-success-container">
+                  <span class="material-symbols-outlined text-[14px] text-success" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption">Đã xác thực SV</span>
+                </span>
+              </div>
+
+              <!-- Pre-filled Verified Renter Info -->
+              <div class="flex items-center gap-space-3 p-space-3 rounded bg-surface-soft border border-outline">
+                <div class="w-10 h-10 rounded-full overflow-hidden shrink-0 border border-outline">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAuvb4lMC46KbiUwarX6o8unI3a090c-uC2j_z8g-o0ikLilrsrL39bTnnwGl-7v3nPFw-vqq2Nc7nLpj2Ln-THfFqGX6kR_sjnX_R_-5A2UJxhCjQxiiJye4HwHuPLb7ZVTZA0xttdcXtKbO_hjBRbO2QJ0AlGPRDnwrXTn-V7UNLpY5K-IOxzmEOQ0Yt-SPjJKw_lbFguLGISENSN9zt_fANBFaGy3NgY4RzbwxZ94ZdugqQQ" alt="Trần Minh Khoa" class="w-full h-full object-cover">
+                </div>
+                <div class="flex flex-col gap-space-1">
+                  <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant">Người thuê</span>
+                  <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Trần Minh Khoa • MSSV 231xxxx • ĐH Bách Khoa</span>
+                </div>
+              </div>
+
+              <!-- Selected Pickup Spot Chip & Time Slot Selector -->
+              <div class="grid grid-cols-2 gap-space-4">
+                <div class="flex flex-col gap-space-2">
+                  <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Điểm giao nhận đã chọn</span>
+                  <div class="inline-flex items-center gap-space-2 px-space-3 py-space-2.5 rounded bg-primary-container border border-primary text-primary self-start">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_on</span>
+                    <span data-design-text-token="body-medium" class="font-body text-body-medium">Sảnh KTX Khu B • ĐHQG-HCM</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-space-2">
+                  <label for="pickup-slot" data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Khung giờ nhận đồ</label>
+                  <select id="pickup-slot" class="h-11 px-space-3 rounded border border-outline bg-surface text-body font-body text-on-surface focus:border-primary focus:ring-primary">
+                    <option selected>Hôm nay, 02/12 (17:30 – 18:30)</option>
+                    <option>Ngày mai, 03/12 (09:00 – 10:00)</option>
+                    <option>Ngày mai, 03/12 (12:00 – 13:00)</option>
+                  </select>
+                </div>
+              </div>
+            </section>
+
+            <!-- Section 2: Phương thức thanh toán trực tuyến -->
+            <section class="bg-surface border border-outline rounded-md p-space-6 flex flex-col gap-space-4">
+              <h2 data-design-text-token="h2" class="font-h2 text-h2 text-on-surface border-b border-outline pb-space-3">2. Phương thức thanh toán trực tuyến</h2>
+
+              <div class="flex flex-col gap-space-3" role="radiogroup" aria-label="Phương thức thanh toán">
+                <!-- Option 1: VietQR (Selected) -->
+                <label class="flex items-center justify-between gap-space-4 p-space-4 rounded-md border-2 border-primary bg-primary-container cursor-pointer">
+                  <div class="flex items-center gap-space-3">
+                    <input type="radio" name="payment-method" checked class="w-4 h-4 text-primary focus:ring-primary">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface border border-outline shrink-0">
+                      <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">qr_code_2</span>
+                    </span>
+                    <div class="flex flex-col gap-space-1">
+                      <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-primary-container">VietQR / Chuyển khoản nhanh</span>
+                      <span data-design-text-token="caption" class="font-caption text-caption text-primary">Khuyên dùng – 0đ phí giao dịch • Xác nhận tức thì</span>
+                    </div>
+                  </div>
+                  <span data-design-text-token="caption" class="font-caption text-caption px-space-2 py-space-1 rounded-full bg-surface text-primary border border-primary/20">Khuyên dùng</span>
+                </label>
+
+                <!-- Option 2: MoMo -->
+                <label class="flex items-center justify-between gap-space-4 p-space-4 rounded-md border border-outline bg-surface hover:border-outline-strong cursor-pointer">
+                  <div class="flex items-center gap-space-3">
+                    <input type="radio" name="payment-method" class="w-4 h-4 text-primary focus:ring-primary">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-danger-container border border-danger/20 shrink-0">
+                      <span class="material-symbols-outlined text-[22px] text-danger" aria-hidden="true">account_balance_wallet</span>
+                    </span>
+                    <div class="flex flex-col gap-space-1">
+                      <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">MoMo</span>
+                      <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant">Thanh toán nhanh qua ứng dụng MoMo</span>
+                    </div>
+                  </div>
+                </label>
+
+                <!-- Option 3: ZaloPay -->
+                <label class="flex items-center justify-between gap-space-4 p-space-4 rounded-md border border-outline bg-surface hover:border-outline-strong cursor-pointer">
+                  <div class="flex items-center gap-space-3">
+                    <input type="radio" name="payment-method" class="w-4 h-4 text-primary focus:ring-primary">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-primary-container border border-primary/20 shrink-0">
+                      <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">payments</span>
+                    </span>
+                    <div class="flex flex-col gap-space-1">
+                      <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">ZaloPay</span>
+                      <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant">Liên kết tài khoản ZaloPay sinh viên</span>
+                    </div>
+                  </div>
+                </label>
+
+                <!-- Option 4: Ví Thuê nhanh -->
+                <label class="flex items-center justify-between gap-space-4 p-space-4 rounded-md border border-outline bg-surface hover:border-outline-strong cursor-pointer">
+                  <div class="flex items-center gap-space-3">
+                    <input type="radio" name="payment-method" class="w-4 h-4 text-primary focus:ring-primary">
+                    <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-accent-container border border-accent/20 shrink-0">
+                      <span class="material-symbols-outlined text-[22px] text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+                    </span>
+                    <div class="flex flex-col gap-space-1">
+                      <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Ví Thuê nhanh</span>
+                      <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant tabular-nums">Số dư khả dụng: 145.000đ</span>
+                    </div>
+                  </div>
+                </label>
+              </div>
+            </section>
+
+            <!-- Escrow Protection Banner -->
+            <div class="rounded-md bg-primary-container border border-primary/20 p-space-4 flex items-start gap-space-3">
+              <span class="material-symbols-outlined text-[22px] text-primary shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+              <p data-design-text-token="body" class="font-body text-body text-on-primary-container">
+                <span class="font-semibold">Bảo chứng giao dịch an toàn:</span> Tiền thuê chỉ chuyển cho chủ đồ sau khi bạn xác nhận đã nhận thiết bị nguyên vẹn tại điểm hẹn.
+              </p>
+            </div>
+
+          </div>
+
+          <!-- Right Column: Sticky Financial Transparency Card (448px) -->
+          <aside class="sticky top-24 w-full bg-surface border border-outline rounded-md shadow-sm p-space-6 flex flex-col gap-space-6">
+            <h2 data-design-text-token="h2" class="font-h2 text-h2 text-on-surface border-b border-outline pb-space-3">Tóm tắt đơn thuê</h2>
+
+            <!-- Item Thumbnail & Duration -->
+            <div class="flex items-start gap-space-3">
+              <div class="w-20 aspect-[4/3] rounded overflow-hidden bg-surface-container border border-outline shrink-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCsjbw1HU7uAsjR6j4L0vmp449Mm1_QvmBC0JI2TFKINuTsSrgy6UkOiozDi8jqXCXdtOgSZ_0HJKRo82v6eJDOgkpPQWbvVv4vhnkVg50U3rOtTOa0lSvnZjp2OUOpdR0EMVpA-Z6QjOkok5VSQHkBhvsbihh8niLkMIOBJIpjyeXlzju0ym3gaa-rl0xOus9BKYchwcXwYh4-oX35lblTmwSNNGPmTLpS_48fmOFwNFwv" alt="Kit thực hành Arduino Uno R3" class="w-full h-full object-cover">
+              </div>
+              <div class="flex flex-col gap-space-1">
+                <h3 data-design-text-token="card-title" class="font-title text-card-title text-on-surface">Kit thực hành Arduino Uno R3 (Độ mới 95% – Giá tham chiếu mới 220.000đ)</h3>
+                <span data-design-text-token="body" class="font-body text-body text-on-surface-variant tabular-nums">4 tuần (02/12/2026 – 30/12/2026)</span>
+                <span class="inline-flex items-center gap-space-1 text-on-surface-variant">
+                  <span class="material-symbols-outlined text-[14px] text-primary" aria-hidden="true">location_on</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption">Sảnh KTX Khu B • ĐHQG-HCM</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- High-contrast Itemized Breakdown Table -->
+            <div class="border-t border-outline pt-space-4 flex flex-col gap-space-3">
+              <div class="flex items-center justify-between gap-space-4">
+                <span data-design-text-token="body" class="font-body text-body text-on-surface-variant">Tiền thuê thiết bị (4 tuần):</span>
+                <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface tabular-nums shrink-0">47.000đ</span>
+              </div>
+              <div class="flex items-center justify-between gap-space-4">
+                <span data-design-text-token="body" class="font-body text-body text-on-surface-variant">Gói bảo hiểm hư hỏng/mất mát (phí không hoàn lại):</span>
+                <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface tabular-nums shrink-0">5.000đ</span>
+              </div>
+            </div>
+
+            <!-- Divider & Total -->
+            <div class="border-t border-outline pt-space-4 flex items-center justify-between">
+              <span data-design-text-token="card-title" class="font-title text-card-title text-on-surface">Tổng thanh toán:</span>
+              <span data-design-text-token="price-lg" class="font-price text-price-lg text-primary tabular-nums">52.000đ</span>
+            </div>
+
+            <!-- Full-width Orange CTA Button -->
+            <!-- COMPONENT: button-primary -->
+            <a href="../thue-nhanh-dashboard/ThueNhanhDashboard.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full h-12 rounded bg-accent text-on-accent flex items-center justify-center hover:opacity-95 transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="card-title" class="font-title text-card-title tabular-nums">Xác nhận &amp; Thanh toán 52.000đ</span>
+            </a>
+          </aside>
+
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+
+</body></html>

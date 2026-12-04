@@ -1,0 +1,326 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thuê nhanh - Chi tiết sản phẩm (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1E40AF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFEFFF',
+        'on-primary-container': '#001453',
+        'accent': '#F97316',
+        'on-accent': '#0F172A',
+        'accent-container': '#FFEDE6',
+        'on-accent-container': '#341100',
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#003914',
+        'warning': '#D97706',
+        'on-warning': '#2F1500',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4D2600',
+        'danger': '#DC2626',
+        'on-danger': '#FFFFFF',
+        'danger-container': '#FFEDEA',
+        'on-danger-container': '#410002',
+        'surface': '#FFFFFF',
+        'surface-soft': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-2': '8px',
+        'space-3': '12px',
+        'space-4': '16px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-12': '48px',
+        'space-16': '64px',
+        'navbar-h': '72px',
+        'card-w': '282px',
+      },
+      fontFamily: {
+        'h1': ['"Inter"', 'sans-serif'],
+        'h2': ['"Inter"', 'sans-serif'],
+        'price': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'caption': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'h1': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'h2': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'price-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'price': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'card-title': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-medium': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'caption': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-soft text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-surface-soft flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Sticky Header -->
+    <header class="sticky top-0 z-30 w-full h-14 bg-surface border-b border-outline px-space-4 flex items-center justify-between">
+      <a href="../thue-nhanh-homepage-mobile/ThueNhanhHomepageMobile.html" aria-label="Quay lại" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline bg-surface text-on-surface hover:bg-surface-soft">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <span data-design-text-token="card-title" class="font-title text-card-title text-on-surface">Chi tiết thiết bị</span>
+      <div class="flex items-center gap-space-2">
+        <button type="button" aria-label="Lưu tin" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline bg-surface text-on-surface hover:bg-surface-soft">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmark_border</span>
+        </button>
+        <button type="button" aria-label="Chia sẻ" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline bg-surface text-on-surface hover:bg-surface-soft">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">share</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Mobile Content -->
+    <main class="flex-1 flex flex-col gap-space-2 pb-space-6">
+
+      <!-- Top Image Carousel with Page Dots -->
+      <section class="bg-surface border-b border-outline pb-space-2 flex flex-col gap-space-2">
+        <div class="relative aspect-[16/10] w-full bg-surface-container overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCsjbw1HU7uAsjR6j4L0vmp449Mm1_QvmBC0JI2TFKINuTsSrgy6UkOiozDi8jqXCXdtOgSZ_0HJKRo82v6eJDOgkpPQWbvVv4vhnkVg50U3rOtTOa0lSvnZjp2OUOpdR0EMVpA-Z6QjOkok5VSQHkBhvsbihh8niLkMIOBJIpjyeXlzju0ym3gaa-rl0xOus9BKYchwcXwYh4-oX35lblTmwSNNGPmTLpS_48fmOFwNFwv" alt="Kit thực hành Arduino Uno R3 (Độ mới 95%)" class="w-full h-full object-cover">
+          <div class="absolute bottom-space-3 inset-x-0 flex items-center justify-center gap-space-1.5" aria-label="Trang ảnh 1 trên 4">
+            <span class="w-4 h-1.5 rounded-full bg-primary"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-surface/80 border border-outline-strong"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-surface/80 border border-outline-strong"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-surface/80 border border-outline-strong"></span>
+          </div>
+        </div>
+        <div class="px-space-4 grid grid-cols-4 gap-space-2">
+          <button type="button" class="aspect-[4/3] rounded overflow-hidden border-2 border-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCsjbw1HU7uAsjR6j4L0vmp449Mm1_QvmBC0JI2TFKINuTsSrgy6UkOiozDi8jqXCXdtOgSZ_0HJKRo82v6eJDOgkpPQWbvVv4vhnkVg50U3rOtTOa0lSvnZjp2OUOpdR0EMVpA-Z6QjOkok5VSQHkBhvsbihh8niLkMIOBJIpjyeXlzju0ym3gaa-rl0xOus9BKYchwcXwYh4-oX35lblTmwSNNGPmTLpS_48fmOFwNFwv" alt="Toàn bộ hộp Kit" class="w-full h-full object-cover">
+          </button>
+          <button type="button" class="aspect-[4/3] rounded overflow-hidden border border-outline">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBI5awcu7nz1gh9YYWSrpBCKz5ys3B20F4luRBKE8x2K1gpJnC-BXtyYOK_oPUStaVPVy840JVNGIMYXXunJ9i53U75vts3-0Sohi8onE-DnnQiIAyYYiAkEISbPmB_ffK1ZQvMQ2lcidewYRcDepahfw3r910iwZffKk5Ue29mGPzCaXOL-tUZyNurBoiwJIi5cQfLPx89T19LPEW3QdPO8GsqO19HUA-gK0LfZtHpkKLeRKOAmw1pvcNd" alt="Mạch Arduino và cáp USB" class="w-full h-full object-cover">
+          </button>
+          <button type="button" class="aspect-[4/3] rounded overflow-hidden border border-outline">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAAG0vT1MnZtsgPar-fDLaWPJ3fcJoqopPqnNAYDffCAm66ju9Ha6yMZ-pXinIdPFSgzHmO4GaNJdl7uot3TpWqjhQ7zb9iiY20Wnw7Rm6PZY6pErELAArvU-knQLwnDvAxOHMZQSDu4r8zOOM5XEzLDFvw2yR398fCc7HUPazYmy-EqmjvZCEwMpsJZN9GxrLL5ZzeYTeAJM_dmJ-2mWR3OgW4N06UzK0dSFHUSjPx1jxPa6Cocho-Wy3J1k0" alt="Dây cắm và cảm biến" class="w-full h-full object-cover">
+          </button>
+          <button type="button" class="aspect-[4/3] rounded overflow-hidden border border-outline">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBy4XOYN5gQq3yZlaJcNIQQAP5_ICjhmwtuecdyE2TBF22fR35_7w1akgGvr4QRj4qdwAoFamAf6fpzVtesxtNvPjIFtCcbDAwS9BSg-VLBMhJ0vprPkt5n1wMaNywptpSpZj6_oXK3GCKoCrYJI2vyluywNLymGcbHqCNR5AmMxXQlyCG0tHYiAJlD9fp8IjMaVwhXfDHR-QGtDGNs-_0FN6loaGJueRMv1bDEz_IgBV5_jeBtNw" alt="Breadboard và phụ kiện" class="w-full h-full object-cover">
+          </button>
+        </div>
+      </section>
+
+      <!-- Title, Tags & Price Card -->
+      <section class="bg-surface border-y border-outline px-space-4 py-space-3 flex flex-col gap-space-2">
+        <div class="flex flex-wrap items-center gap-space-1.5">
+          <span data-design-text-token="caption" class="font-caption text-caption px-space-2 py-space-1 rounded-full bg-surface-soft border border-outline text-on-surface-variant">Mới 95% • Đủ cáp USB &amp; Breadboard</span>
+          <span data-design-text-token="caption" class="font-caption text-caption px-space-2 py-space-1 rounded-full bg-primary-container text-primary">Thực hành Vi điều khiển</span>
+        </div>
+        <h1 data-design-text-token="h2" class="font-h2 text-h2 text-on-surface text-balance">
+          Kit thực hành Arduino Uno R3 (Độ mới 95%)
+        </h1>
+        <div class="flex items-baseline justify-between gap-space-2">
+          <span data-design-text-token="price-lg" class="font-price text-price-lg text-primary tabular-nums">47.000đ / 4 tuần</span>
+          <span data-design-text-token="caption" class="font-caption text-caption px-space-2 py-space-1 rounded-full bg-primary-container text-primary">Tiết kiệm 82%</span>
+        </div>
+      </section>
+
+      <!-- Lender Card -->
+      <section class="bg-surface border-y border-outline px-space-4 py-space-3 flex items-start justify-between gap-space-2">
+        <div class="flex items-start gap-space-3 min-w-0">
+          <div class="w-11 h-11 rounded-full overflow-hidden shrink-0 border border-outline">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBrIL6Ev1l1GeFzSQmRonUJvpC0F0E7SP55u1jcjWoctH_GALqRCWiz14ma675SAozWd9_emCY7YFY-MQGce7Jzq70e8URao5v-BqjWl72OWa2mhRgCcKO0-VlE7iehnjaksuCKj1wVM3QoXV9kQPv47ErxaDcrOSUlijnOIsfZCS1CQr6hsFjbXcs4hG9C6sAuURaDmkp18u963_2z4zN1nLS4rHFH9vuGnQBZ6luoJCtpR9BO" alt="Lê Thảo Vy" class="w-full h-full object-cover">
+          </div>
+          <div class="flex flex-col gap-space-1 min-w-0">
+            <span data-design-text-token="card-title" class="font-title text-card-title text-on-surface">Lê Thảo Vy • SV ĐH KHTN</span>
+            <div class="flex flex-wrap items-center gap-space-1.5">
+              <span class="inline-flex items-center gap-space-1 px-space-2 py-space-1 rounded-full bg-success-container text-on-success-container">
+                <span class="material-symbols-outlined text-[13px] text-success shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                <span data-design-text-token="caption" class="font-caption text-caption">Đã xác thực SV (.edu.vn)</span>
+              </span>
+              <span data-design-text-token="caption" class="font-caption text-caption px-space-2 py-space-1 rounded-full bg-warning-container text-on-warning-container">4.9 ★ (18 lượt cho thuê)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pickup Location Quick-Select Chips -->
+      <section class="bg-surface border-y border-outline px-space-4 py-space-3 flex flex-col gap-space-2">
+        <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Điểm giao nhận nhanh tại ĐHQG-HCM</span>
+        <div class="flex flex-wrap gap-space-2" id="pickup-chips">
+          <button type="button" data-pickup="Sảnh KTX Khu B" class="pickup-chip inline-flex items-center gap-space-1 px-space-3 py-space-2 rounded-full bg-primary-container border border-primary text-primary">
+            <span class="material-symbols-outlined text-[15px] shrink-0" aria-hidden="true">location_on</span>
+            <span data-design-text-token="caption" class="font-caption text-caption">Sảnh KTX Khu B</span>
+          </button>
+          <button type="button" data-pickup="Thư viện Trung tâm ĐHQG" class="pickup-chip inline-flex items-center gap-space-1 px-space-3 py-space-2 rounded-full bg-surface border border-outline text-on-surface-variant">
+            <span class="material-symbols-outlined text-[15px] shrink-0" aria-hidden="true">location_on</span>
+            <span data-design-text-token="caption" class="font-caption text-caption">Thư viện Trung tâm ĐHQG</span>
+          </button>
+          <button type="button" data-pickup="Cổng ĐH Bách Khoa" class="pickup-chip inline-flex items-center gap-space-1 px-space-3 py-space-2 rounded-full bg-surface border border-outline text-on-surface-variant">
+            <span class="material-symbols-outlined text-[15px] shrink-0" aria-hidden="true">location_on</span>
+            <span data-design-text-token="caption" class="font-caption text-caption">Cổng ĐH Bách Khoa</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Protection Comparison Cards -->
+      <section class="bg-surface border-y border-outline px-space-4 py-space-4 flex flex-col gap-space-3" id="protection-options">
+        <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Chọn phương thức bảo vệ</span>
+
+        <!-- Card 1 (Amber Border #D97706) -->
+        <button type="button" data-protection="insurance" class="protection-card w-full text-left p-space-3 rounded-md border-2 border-warning bg-warning-container flex flex-col gap-space-1.5">
+          <div class="flex items-start justify-between gap-space-2">
+            <span class="inline-flex items-start gap-space-2">
+              <span class="material-symbols-outlined text-[18px] text-warning shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shield</span>
+              <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-warning-container">Gói bảo hiểm hư hỏng/mất mát (phí không hoàn lại) – 5.000đ</span>
+            </span>
+            <span class="protection-check material-symbols-outlined text-[18px] text-warning shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+          </div>
+          <span data-design-text-token="caption" class="font-caption text-caption text-on-warning-container">
+            Áp dụng cho thiết bị dưới 300.000đ • Miễn tiền cọc lớn
+          </span>
+        </button>
+
+        <!-- Card 2 -->
+        <button type="button" data-protection="deposit" class="protection-card w-full text-left p-space-3 rounded-md border border-outline bg-surface flex flex-col gap-space-1.5">
+          <div class="flex items-start justify-between gap-space-2">
+            <span class="inline-flex items-start gap-space-2">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0" aria-hidden="true">account_balance_wallet</span>
+              <span data-design-text-token="body-medium" class="font-body text-body-medium text-on-surface">Đặt cọc qua Ví trung gian – 220.000đ</span>
+            </span>
+            <span class="protection-check material-symbols-outlined text-[18px] text-outline-strong shrink-0" aria-hidden="true">radio_button_unchecked</span>
+          </div>
+          <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant">
+            Hoàn lại 100% trong &lt;= 24h khi trả đồ nguyên vẹn
+          </span>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom Bar -->
+    <footer class="sticky bottom-0 z-30 w-full bg-surface border-t border-outline px-space-4 pt-space-3 pb-space-5 flex items-center justify-between gap-space-3">
+      <div class="flex flex-col">
+        <span id="sticky-total-price" data-design-text-token="price" class="font-price text-price text-primary tabular-nums">52.000đ / 4 tuần</span>
+        <span id="sticky-total-note" data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant tabular-nums">47.000đ + 5.000đ bảo hiểm</span>
+      </div>
+      <!-- COMPONENT: button-primary -->
+      <a id="checkout-cta" href="../thue-nhanh-checkout-mobile/ThueNhanhCheckoutMobile.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="h-11 px-space-4 rounded bg-accent text-on-accent inline-flex items-center justify-center shrink-0 hover:opacity-95 transition-colors duration-state-change">
+        <span data-design-text-token="card-title" class="font-title text-card-title">Đặt thuê ngay</span>
+      </a>
+    </footer>
+
+  </div>
+  <script>
+    (function () {
+      var selectedPickup = sessionStorage.getItem('thueNhanhPickup') || 'Sảnh KTX Khu B';
+      var selectedProtection = sessionStorage.getItem('thueNhanhProtection') || 'insurance';
+
+      var chips = document.querySelectorAll('.pickup-chip');
+      var cards = document.querySelectorAll('.protection-card');
+      var totalPriceEl = document.getElementById('sticky-total-price');
+      var totalNoteEl = document.getElementById('sticky-total-note');
+      var checkoutCta = document.getElementById('checkout-cta');
+
+      function renderPickup() {
+        chips.forEach(function (chip) {
+          var isSelected = chip.getAttribute('data-pickup') === selectedPickup;
+          chip.className = isSelected
+            ? 'pickup-chip inline-flex items-center gap-space-1 px-space-3 py-space-2 rounded-full bg-primary-container border border-primary text-primary'
+            : 'pickup-chip inline-flex items-center gap-space-1 px-space-3 py-space-2 rounded-full bg-surface border border-outline text-on-surface-variant';
+        });
+        sessionStorage.setItem('thueNhanhPickup', selectedPickup);
+      }
+
+      function renderProtection() {
+        cards.forEach(function (card) {
+          var type = card.getAttribute('data-protection');
+          var isSelected = type === selectedProtection;
+          var icon = card.querySelector('.protection-check');
+          if (type === 'insurance') {
+            card.className = isSelected
+              ? 'protection-card w-full text-left p-space-3 rounded-md border-2 border-warning bg-warning-container flex flex-col gap-space-1.5'
+              : 'protection-card w-full text-left p-space-3 rounded-md border border-outline bg-surface flex flex-col gap-space-1.5';
+          } else {
+            card.className = isSelected
+              ? 'protection-card w-full text-left p-space-3 rounded-md border-2 border-primary bg-primary-container flex flex-col gap-space-1.5'
+              : 'protection-card w-full text-left p-space-3 rounded-md border border-outline bg-surface flex flex-col gap-space-1.5';
+          }
+          if (icon) {
+            icon.textContent = isSelected ? 'check_circle' : 'radio_button_unchecked';
+            icon.style.fontVariationSettings = isSelected ? "'FILL' 1" : "'FILL' 0";
+          }
+        });
+        if (selectedProtection === 'insurance') {
+          totalPriceEl.textContent = '52.000đ / 4 tuần';
+          totalNoteEl.textContent = '47.000đ + 5.000đ bảo hiểm';
+        } else {
+          totalPriceEl.textContent = '267.000đ / 4 tuần';
+          totalNoteEl.textContent = '47.000đ + 220.000đ cọc hoàn 100%';
+        }
+        sessionStorage.setItem('thueNhanhProtection', selectedProtection);
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          selectedPickup = chip.getAttribute('data-pickup');
+          renderPickup();
+        });
+      });
+
+      cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          selectedProtection = card.getAttribute('data-protection');
+          renderProtection();
+        });
+      });
+
+      if (checkoutCta) {
+        checkoutCta.addEventListener('click', function () {
+          sessionStorage.setItem('thueNhanhPickup', selectedPickup);
+          sessionStorage.setItem('thueNhanhProtection', selectedProtection);
+        });
+      }
+
+      renderPickup();
+      renderProtection();
+    })();
+  </script>
+
+
+</body></html>
