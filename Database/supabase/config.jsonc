@@ -1,0 +1,23 @@
+{
+    "$schema": "https://supabase.com/schemas/config/v1.json",
+    "project_id": "thue-nhanh",
+    "api": {
+        "enabled": true,
+        "port": 54321,
+        "schemas": ["public", "graphql_public"],
+        "extra_search_path": ["public", "extensions"]
+    },
+    "db": {
+        "port": 54322,
+        "major_version": 17,
+        "seed": { "enabled": true, "sql_paths": ["./seed.sql"] }
+    },
+    "studio": { "enabled": true, "port": 54323 },
+    "auth": {
+        "enabled": true,
+        "site_url": "http://localhost:5173",
+        "additional_redirect_urls": ["http://localhost:5173/login**", "http://127.0.0.1:5173/login**"],
+        "email": { "enable_signup": true, "enable_confirmations": true }
+    },
+    "storage": { "enabled": true, "file_size_limit": "5MiB" }
+}

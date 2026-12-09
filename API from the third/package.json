@@ -1,0 +1,13 @@
+{
+    "name": "thue-nhanh-integrations",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "test": "node --test payments.test.mjs"
+    },
+    "dependencies": {
+        "@payos/node": "2.0.6",
+        "qrcode": "1.5.4"
+    }
+}
