@@ -2,11 +2,14 @@ import { today } from './options';
 import type { Listing } from '../types/api';
 import type { ProtectionType } from '../types';
 
+export const MAX_BOOKING_QUANTITY = 10;
+
 export function getBooking(listing: Listing) {
-    let saved: Partial<{ weeks: number; startDate: string; protectionType: ProtectionType; pickupPoint: string; pickupSlot: string }> = {};
+    let saved: Partial<{ weeks: number; quantity: number; startDate: string; protectionType: ProtectionType; pickupPoint: string; pickupSlot: string }> = {};
     try { saved = JSON.parse(sessionStorage.getItem('booking:' + listing.id) || '{}') || {}; } catch { /* New booking */ }
     return {
         weeks: Number.isInteger(saved.weeks) && saved.weeks! >= 1 && saved.weeks! <= 16 ? saved.weeks! : 4,
+        quantity: Number.isInteger(saved.quantity) && saved.quantity! >= 1 && saved.quantity! <= MAX_BOOKING_QUANTITY ? saved.quantity! : 1,
         startDate: saved.startDate && saved.startDate >= today() ? saved.startDate : today(),
         pickupPoint: saved.pickupPoint || listing.pickupPointDetail,
         pickupSlot: saved.pickupSlot || '17:30',

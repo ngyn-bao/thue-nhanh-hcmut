@@ -81,6 +81,7 @@ export interface Order {
   startDate: string;
   endDate: string;
   weeks: number;
+  quantity?: number;
   rentalFee: number;
   protectionType: ProtectionType;
   protectionAmount: number; // 5000 if insurance, or depositAmount if escrow
