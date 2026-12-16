@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
-import { paymentSession, verifyPayOS } from './payments.mjs';
+import { paymentSession, reconcilePayOS, verifyPayOS } from './payments.mjs';
 
 // Public test vector published in payOS documentation, not a merchant credential.
 const fixtureKey = '1a54716c8f0efb2744fb28b6e38b25da7f67a925d98bc1c18bd8faaecadd7675';
@@ -94,4 +94,19 @@ test('mở lại lấy đúng link cũ, không mời trả tiếp nếu đã thu
     existing.status = 'PENDING';
     existing.amount = 1;
     await assert.rejects(paymentSession(row, config), /không khớp/);
+});
+
+test('đối soát chủ động với payOS chỉ ghi nhận khi PAID đúng mã, đúng số tiền và có tham chiếu', async t => {
+    const row = order();
+    let remote = {
+        id: 'link123', orderCode: row.payment_code, amount: row.total_amount,
+        amountPaid: row.total_amount, amountRemaining: 0, status: 'PAID',
+        transactions: [{ amount: row.total_amount, reference: 'FT263431P43N' }],
+    };
+    t.mock.method(globalThis, 'fetch', async () => apiResponse(remote));
+    assert.deepEqual(await reconcilePayOS(row, config), { code: row.payment_code, amount: row.total_amount, reference: 'FT263431P43N' });
+    remote = { ...remote, status: 'PENDING', amountPaid: 0, amountRemaining: row.total_amount };
+    assert.equal(await reconcilePayOS(row, config), null);
+    remote = { ...remote, status: 'PAID', amountPaid: row.total_amount - 1, amountRemaining: 1 };
+    assert.equal(await reconcilePayOS(row, config), null);
 });

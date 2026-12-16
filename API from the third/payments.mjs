@@ -92,3 +92,28 @@ export async function verifyPayOS(payload, config) {
     }
     return { code: data.orderCode, amount: data.amount, reference: data.reference };
 }
+
+export async function reconcilePayOS(order, config) {
+    if (config.mode !== 'payos' || order.status !== 'pending_payment') return null;
+    const expires = Date.parse(order.expires_at);
+    if (!Number.isFinite(expires) || expires <= Date.now()) return null;
+    const amount = order.total_amount;
+    const orderCode = Number(order.payment_code);
+    if (!Number.isSafeInteger(amount) || amount <= 0 || !Number.isSafeInteger(orderCode) || orderCode <= 0) return null;
+    let link;
+    try {
+        link = await merchant(config).paymentRequests.get(orderCode);
+    } catch {
+        return null;
+    }
+    if (!link || link.status !== 'PAID' || link.orderCode !== orderCode || link.amount !== amount
+        || (link.amountPaid ?? 0) !== amount || (link.amountRemaining ?? 0) !== 0) {
+        return null;
+    }
+    const txRef = Array.isArray(link.transactions)
+        ? link.transactions.find((t) => typeof t?.reference === 'string' && t.reference.trim())?.reference.trim()
+        : '';
+    const reference = txRef || (typeof link.id === 'string' ? link.id.trim() : '');
+    if (!reference) return null;
+    return { code: orderCode, amount, reference };
+}

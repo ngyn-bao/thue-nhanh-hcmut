@@ -50,12 +50,12 @@ export function publicMarket(db) {
     return routes;
 }
 
-export function memberMarket(config, paymentSession) {
+export function memberMarket(config, paymentSession, reconcileOrder = async () => null) {
     const routes = Router();
     routes.get('/account', async (req, res) => {
         const { db, user } = req.member;
         await data(db.rpc('refresh_orders'));
-        const [account, verification, orders, entries, favorites, listings, withdrawals, reviews] = await Promise.all([
+        let [account, verification, orders, entries, favorites, listings, withdrawals, reviews] = await Promise.all([
             data(db.from('profiles').select('*').eq('id', user.id).single()),
             data(db.from('verifications').select('*').eq('user_id', user.id).maybeSingle()),
             data(userOrders(db, user.id)),
@@ -65,6 +65,13 @@ export function memberMarket(config, paymentSession) {
             data(db.from('withdrawals').select('id,amount,status,created_at').eq('user_id', user.id).order('created_at', { ascending: false })),
             data(db.from('reviews').select('order_id').eq('author_id', user.id)),
         ]);
+        const pendingPay = orders.filter((row) => row.status === 'pending_payment' && Date.parse(row.expires_at) > Date.now());
+        if (pendingPay.length) {
+            const settled = await Promise.all(pendingPay.map((row) => reconcileOrder(row).catch(() => null)));
+            if (settled.some(Boolean)) {
+                orders = await data(userOrders(db, user.id));
+            }
+        }
         const ids = [...new Set(orders.map((row) => row.listing_id))];
         const [orderListings, counterparts] = await Promise.all([
             ids.length ? data(db.from('listings').select('id,title,images,university').in('id', ids)) : [],
@@ -201,6 +208,13 @@ export function memberMarket(config, paymentSession) {
     routes.get('/orders/:id/payment', async (req, res) => {
         const { db, user } = req.member;
         const row = await data(db.from('orders').select('*').eq('id', uuid(req.params.id)).eq('renter_id', user.id).single());
+        const settled = await reconcileOrder(row).catch(() => null);
+        if (settled) {
+            return res.json({
+                amount: row.total_amount, code: String(row.payment_code), mode: config.payment.mode, status: 'paid',
+                qrUrl: null, checkoutUrl: null, bank: null, account: null,
+            });
+        }
         res.json(await paymentSession(row, config.payment));
     });
 

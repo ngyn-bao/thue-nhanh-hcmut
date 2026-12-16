@@ -20,15 +20,18 @@ function available(order: Rental) {
 
 function Pay({ order }: { order: Rental }) {
     const [payment, setPayment] = useState<Payment | null>(null);
-    const { refreshAccount } = useApp();
+    const { refreshAccount, showToast } = useApp();
     const { error,busy,run } = useAction();
     useEffect(() => {
-        if (!payment) return;
         const timer = window.setInterval(() => { if (!document.hidden) void refreshAccount(); },5000);
         return () => window.clearInterval(timer);
-    },[payment,refreshAccount]);
+    },[refreshAccount]);
     return <div className="stack">
-        {!payment && <button className="btn accent" disabled={busy} onClick={() => run(async () => setPayment(await api<Payment>('/orders/' + order.id + '/payment')))}>{busy ? 'Đang mở…' : 'Mở thanh toán QR'}</button>}
+        {!payment && <button className="btn accent" disabled={busy} onClick={() => run(async () => {
+            const session = await api<Payment>('/orders/' + order.id + '/payment');
+            if (session.status === 'paid') { await refreshAccount(); showToast('Đã xác nhận thanh toán thành công.'); return; }
+            setPayment(session);
+        })}>{busy ? 'Đang mở…' : 'Mở thanh toán QR'}</button>}
         {error && <p className="notice" role="alert">{error}</p>}
         {payment && <div className="payment-panel"><h3>{payment.mode==='demo' ? 'Thanh toán mô phỏng BTL' : 'Thanh toán chuyển khoản qua payOS'}</h3>
             <p>Số tiền <b>{formatVnd(payment.amount)}</b> · Mã tham chiếu <b>{payment.code}</b></p>

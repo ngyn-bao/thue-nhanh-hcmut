@@ -1,5 +1,5 @@
 import express from 'express';
-import { paymentSession, verifyPayOS } from '../../API from the third/payments.mjs';
+import { paymentSession, reconcilePayOS, verifyPayOS } from '../../API from the third/payments.mjs';
 import { readConfig } from './config.mjs';
 import { HttpError, client, data, loadUser, settleTransfer } from './db.mjs';
 import { memberMarket, publicMarket } from './market.mjs';
@@ -12,6 +12,12 @@ app.disable('x-powered-by');
 
 app.use((req, res, next) => {
     res.set('X-Content-Type-Options', 'nosniff');
+    res.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.set('Permissions-Policy', 'camera=(self), microphone=(), geolocation=()');
+    res.set('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'");
+    if (req.secure || req.get('X-Forwarded-Proto') === 'https') {
+        res.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+    }
     res.set('Cache-Control', 'no-store');
     res.vary('Origin');
     const origin = req.get('Origin');
@@ -82,6 +88,15 @@ app.use('/api', async (req, _res, next) => {
     next();
 });
 app.use('/api/admin', adminMarket());
+async function reconcileOrder(row) {
+    if (config.payment.mode !== 'payos' || row.status !== 'pending_payment') return null;
+    const transfer = await reconcilePayOS(row, config.payment);
+    if (!transfer) return null;
+    return settleTransfer(anonymousDb, config, {
+        ...transfer,
+        reference: `payos:${transfer.reference}`,
+    });
+}
 app.use('/api', memberMarket(config, async (row, paymentConfig) => {
     try {
         return await paymentSession(row, paymentConfig);
@@ -90,7 +105,7 @@ app.use('/api', memberMarket(config, async (row, paymentConfig) => {
         console.error('payOS payment session failed', error.code || error.name);
         throw new HttpError(502, 'Cổng thanh toán đang bận. Vui lòng thử lại.');
     }
-}));
+}, reconcileOrder));
 app.use((_req, _res, next) => next(new HttpError(404, 'Đường dẫn không tồn tại.')));
 app.use((error, _req, res, _next) => {
     const status = error.status >= 400 && error.status <= 599 ? error.status : 500;
